@@ -245,3 +245,16 @@ ritext/
     закрывало меню. Теперь такие события только переставляют меню под
     кнопку, а если места снизу нет — открывают его над кнопкой или
     ограничивают высоту с прокруткой.
+
+
+## Сборка: рабочие и боевые файлы
+
+В корне лежат **минифицированные** `script.js`, `style.css`, `liquid-glass.css`, `liquid-glass.js` — их грузит сайт (быстрее старт, меньше трафика).
+Читаемые исходники — в папке `src/`. Правьте файлы из `src/`, затем пересоберите:
+
+```
+esbuild src/script.js --minify --target=es2019 --outfile=script.js
+esbuild src/liquid-glass.js --minify --target=es2019 --outfile=liquid-glass.js
+esbuild src/style.css --minify --outfile=style.css
+esbuild src/liquid-glass.css --minify --outfile=liquid-glass.css
+```
